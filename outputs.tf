@@ -19,12 +19,12 @@ output "domain_endpoint" {
 }
 
 output "domain_endpoint_v2" {
-  description = "V2 domain endpoint"
+  description = "V2 domain endpoint that works with both IPv4 and IPv6 addresses"
   value       = try(aws_opensearch_domain.this[0].endpoint_v2, null)
 }
 
 output "domain_dashboard_endpoint" {
-  description = "Domain-specific endpoint for Dashboard"
+  description = "Domain-specific endpoint for Dashboard without https scheme"
   value       = try(aws_opensearch_domain.this[0].dashboard_endpoint, null)
 }
 
@@ -34,21 +34,16 @@ output "domain_dashboard_endpoint_v2" {
 }
 
 output "domain_endpoint_v2_hosted_zone_id" {
-  description = "Dual stack hosted zone ID"
+  description = "Dual stack hosted zone ID for the domain."
   value       = try(aws_opensearch_domain.this[0].domain_endpoint_v2_hosted_zone_id, null)
 }
 
 output "package_associations" {
-  description = "Map of package associations created"
+  description = "Map of package associations created and their attributes"
   value       = aws_opensearch_package_association.this
 }
 
-output "outbound_connections" {
-  description = "Map of outbound connections created"
-  value       = aws_opensearch_outbound_connection.this
-}
-
 output "cloudwatch_logs" {
-  description = "Map of CloudWatch log groups created"
+  description = "Map of CloudWatch log groups created and their attributes"
   value       = aws_cloudwatch_log_group.this
 }
