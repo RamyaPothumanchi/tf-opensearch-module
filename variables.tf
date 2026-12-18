@@ -11,7 +11,7 @@ variable "tags" {
 }
 
 variable "advanced_options" {
-  description = "Key-value string pairs to specify advanced configuration options"
+  description = "Key-value string pairs to specify advanced configuration options."
   type        = map(string)
   default     = {}
 }
@@ -94,25 +94,25 @@ variable "encrypt_at_rest" {
 }
 
 variable "engine_version" {
-  description = "Version of the OpenSearch engine to use"
+  description = "Version of the OpenSearch engine to use."
   type        = string
   default     = null
 }
 
 variable "ip_address_type" {
-  description = "The IP address type for the endpoint"
+  description = "The IP address type for the endpoint."
   type        = string
   default     = null
 }
 
 variable "identity_center_options" {
-  description = "Configuration block for IAM Identity Center integration"
+  description = "Configuration block for enabling and managing IAM Identity Center integration within a domain"
   type        = any
   default     = null
 }
 
 variable "log_publishing_options" {
-  description = "Configuration block for publishing logs to CloudWatch Logs"
+  description = "Configuration block for publishing slow and application logs to CloudWatch Logs."
   type        = any
   default = [
     { log_type = "INDEX_SLOW_LOGS" },
@@ -140,7 +140,7 @@ variable "off_peak_window_options" {
 }
 
 variable "region" {
-  description = "Region where this resource will be managed"
+  description = "Region where this resource will be managed."
   type        = string
   default     = null
 }
@@ -177,12 +177,6 @@ variable "saml_options" {
   default     = {}
 }
 
-variable "outbound_connections" {
-  description = "Map of AWS OpenSearch outbound connections to create"
-  type        = any
-  default     = {}
-}
-
 variable "create_cloudwatch_log_groups" {
   description = "Determines whether log groups are created"
   type        = bool
@@ -196,19 +190,13 @@ variable "cloudwatch_log_group_retention_in_days" {
 }
 
 variable "cloudwatch_log_group_kms_key_id" {
-  description = "KMS Key ARN to encrypt corresponding log group"
+  description = "KMS Key ARN used to encrypt the corresponding log group."
   type        = string
   default     = null
 }
 
 variable "cloudwatch_log_group_skip_destroy" {
-  description = "Set to true if log group should not be deleted at destroy time"
+  description = "Set to true if you do not wish the log group to be deleted at destroy time"
   type        = bool
-  default     = null
-}
-
-variable "cloudwatch_log_group_class" {
-  description = "Log class of the log group"
-  type        = string
   default     = null
 }
