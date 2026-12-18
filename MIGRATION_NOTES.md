@@ -1,0 +1,1 @@
+Successfully refactored the module to adhere to standard module layout (`data.tf`, `locals.tf`, `main.tf`, `variables.tf`, `outputs.tf`, `versions.tf`), enforced strict core version constraints (`>1.0.3, <=1.6.3`) and AWS provider version constraints (`> 4.0, <=5.24.0`), and added complete consumer examples under `examples/simple/`.
