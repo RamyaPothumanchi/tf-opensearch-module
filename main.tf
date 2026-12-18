@@ -1,7 +1,3 @@
-################################################################################
-# Domain
-################################################################################
-
 resource "aws_opensearch_domain" "this" {
   count = var.create ? 1 : 0
 
@@ -260,8 +256,6 @@ resource "aws_opensearch_domain" "this" {
     }
   }
 
-  region = var.region
-
   dynamic "software_update_options" {
     for_each = length(var.software_update_options) > 0 ? [var.software_update_options] : []
 
@@ -278,27 +272,17 @@ resource "aws_opensearch_domain" "this" {
   tags = var.tags
 }
 
-################################################################################
-# Package Association(s)
-################################################################################
-
 resource "aws_opensearch_package_association" "this" {
   for_each = { for k, v in var.package_associations : k => v if var.create }
 
   package_id  = try(each.value.package_id, each.key)
   domain_name = aws_opensearch_domain.this[0].domain_name
-  region      = try(each.value.region, var.region)
 }
-
-################################################################################
-# SAML Options
-################################################################################
 
 resource "aws_opensearch_domain_saml_options" "this" {
   count = var.create && var.create_saml_options ? 1 : 0
 
   domain_name = aws_opensearch_domain.this[0].domain_name
-  region      = var.region
 
   dynamic "saml_options" {
     for_each = length(var.saml_options) > 0 ? [var.saml_options] : []
@@ -324,49 +308,6 @@ resource "aws_opensearch_domain_saml_options" "this" {
   }
 }
 
-################################################################################
-# Outbound Connections
-################################################################################
-
-resource "aws_opensearch_outbound_connection" "this" {
-  for_each = { for k, v in var.outbound_connections : k => v if var.create }
-
-  accept_connection = try(each.value.accept_connection, null)
-  connection_alias  = try(each.value.connection_alias, each.key)
-  connection_mode   = each.value.connection_mode
-  region            = try(each.value.region, var.region)
-
-  dynamic "connection_properties" {
-    for_each = try([each.value.connection_properties], [])
-
-    content {
-      dynamic "cross_cluster_search" {
-        for_each = try([connection_properties.value.cross_cluster_search], [])
-
-        content {
-          skip_unavailable = try(cross_cluster_search.value.skip_unavailable, null)
-        }
-      }
-    }
-  }
-
-  local_domain_info {
-    owner_id    = try(each.value.local_domain_info.owner_id, local.account_id)
-    region      = try(each.value.local_domain_info.region, local.region)
-    domain_name = try(each.value.local_domain_info.domain_name, aws_opensearch_domain.this[0].domain_name)
-  }
-
-  remote_domain_info {
-    owner_id    = each.value.remote_domain_info.owner_id
-    region      = each.value.remote_domain_info.region
-    domain_name = each.value.remote_domain_info.domain_name
-  }
-}
-
-################################################################################
-# Cloudwatch Log Group
-################################################################################
-
 resource "aws_cloudwatch_log_group" "this" {
   for_each = { for opt in var.log_publishing_options : opt.log_type => opt if try(opt.enabled, true) && local.create_cloudwatch_log_groups }
 
@@ -374,8 +315,6 @@ resource "aws_cloudwatch_log_group" "this" {
   retention_in_days = try(each.value.log_group_retention_in_days, var.cloudwatch_log_group_retention_in_days)
   kms_key_id        = try(each.value.log_group_kms_key_id, var.cloudwatch_log_group_kms_key_id)
   skip_destroy      = try(each.value.log_group_skip_destroy, var.cloudwatch_log_group_skip_destroy)
-  log_group_class   = try(each.value.log_group_class, var.cloudwatch_log_group_class)
-  region            = try(each.value.region, var.region)
 
   tags = merge(var.tags, try(each.value.log_group_tags, {}))
 }
