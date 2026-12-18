@@ -1,0 +1,7 @@
+create = true
+domain_name = "my-production-domain"
+engine_version = "OpenSearch_2.11"
+tags = {
+  Environment = "production"
+  Owner       = "PlatformTeam"
+}
